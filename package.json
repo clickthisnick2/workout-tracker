@@ -6,7 +6,10 @@
   "description": "Static phone-friendly workout logger",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0"
+    "@types/node": "^26.6.7",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "typescript": "^7.0.2"
   },
   "homepage": "https://github.com/clickthisnick/workout-tracker#readme",
   "license": "ISC",
@@ -16,11 +19,17 @@
     "url": "git+https://github.com/clickthisnick/workout-tracker.git"
   },
   "scripts": {
-    "build": "npm run lint && node scripts/check.js",
-    "lint": "eslint scripts tests",
+    "start": "node scripts/serve.js",
     "names": "node scripts/list-exercise-names.js",
-    "test": "node scripts/test.js",
-    "start": "npm run build && node scripts/serve.js"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "spell": "node scripts/spell.js",
+    "actions": "node scripts/actionlint.js",
+    "links": "node scripts/check-links.js",
+    "workouts": "node scripts/check-workouts.js",
+    "test": "node --experimental-test-coverage --test-coverage-include=src/app.js --test-coverage-lines=90 --test-coverage-branches=67 --test-coverage-functions=88 --test tests/*.test.js",
+    "size": "node scripts/size-budget.js",
+    "check": "npm run lint && npm run typecheck && npm run spell && npm run actions && npm run links && npm run workouts && npm run test && npm run size"
   },
   "version": "1.0.0"
 }
